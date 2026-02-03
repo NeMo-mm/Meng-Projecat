@@ -1,0 +1,148 @@
+
+        /* 1. GLOBAL RESET & FULL SCREEN BACKGROUND */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('bbubg.jpg'); 
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- NEW ANIMATION KEYFRAMES --- */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+/* --- 3. HEADER & NAV --- */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 30px;
+    background-color: #1A2A7A;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-radius: 0 0 20px 20px;
+}
+
+.brand { display: flex; align-items: center; gap: 15px; }
+.logo { width: 50px; height: auto; }
+.title h1 { font-size: 18px; color: white; }
+.khmer-muol { font-size: 14px; color: white; }
+
+.nav_links { list-style: none; display: flex; gap: 15px; }
+.nav_links a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px 12px;
+    transition: 0.3s;
+}
+
+.nav_links a:hover {
+    background-color: gold;
+    color: #1A2A7A;
+    border-radius: 5px;
+}
+
+
+        /* 3. CENTERED FORM CONTAINER */
+        .main-content {
+            flex: 1; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .fm {
+            background-color: rgba(26, 42, 122, 0.85);
+            padding: 25px;
+            border-radius: 15px;
+            width: 100%;
+            max-width: 400px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            /* Card fades in first */
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+
+        .fm h3 {
+            margin-bottom: 20px;
+        }
+
+        .fm img {
+            width: 80px; /* Increased slightly for a profile look */
+            height: 100px;
+            object-fit: cover;
+            border-radius: 7px;
+            margin-bottom: 10px;
+            border: 2px solid white;
+            /* Image animation */
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out 0.2s forwards;
+        }
+
+        /* 4. FORM ELEMENTS & STAGGERING */
+        label, input {
+            display: block;
+            opacity: 0; /* Hidden before animation */
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+
+        label {
+            text-align: left;
+            margin-top: 10px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-family: sans-serif;
+            background: rgba(255, 255, 255, 0.9);
+        }
+
+        /* Staggered Delays for each row */
+        .animate-1 { animation-delay: 0.4s; }
+        .animate-2 { animation-delay: 0.5s; }
+        .animate-3 { animation-delay: 0.6s; }
+        .animate-4 { animation-delay: 0.7s; }
+        .animate-5 { animation-delay: 0.8s; }
+
+        .fm input:hover, .fm input:focus {
+            border: 2px solid #00ffff;
+            outline: none;
+        }
+
+        /* 5. FOOTER STYLES */
+        footer {
+            color: white;
+            text-align: center;
+            padding: 15px;
+            background-color: rgba(26, 42, 122, 0.9);
+            font-size: 12px;
+        }
+    
